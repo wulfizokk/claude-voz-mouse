@@ -37,6 +37,16 @@ Testado com um Logitech G502 HERO, sem G HUB instalado.
 
 Aperte `Win + R`, digite `shell:startup` e crie nessa pasta um atalho para o `voz-mouse.ahk`.
 
+### Religar sozinho se o script cair
+
+Se o "H" sumir da bandeja, o botão volta à função normal do mouse. O `manter-vivo.ahk` confere se o `voz-mouse.ahk` está rodando e sobe ele de novo quando não está. Deixe os dois arquivos na mesma pasta e agende o vigia a cada 2 minutos (ajuste os caminhos):
+
+```
+schtasks /create /tn "VozMouse-Vigia" /sc minute /mo 2 /f /tr "\"C:\caminho\AutoHotkey64.exe\" \"C:\caminho\manter-vivo.ahk\""
+```
+
+Ele não abre janela e não duplica o script quando já está tudo rodando. Para remover: `schtasks /delete /tn "VozMouse-Vigia" /f`.
+
 ## Ajustes
 
 As três variáveis ficam no topo do script:
